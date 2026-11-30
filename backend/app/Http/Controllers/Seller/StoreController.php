@@ -73,7 +73,10 @@ class StoreController extends Controller
 
     public function uploadImage(Request $request, string $kind)
     {
-        $request->validate(['image' => ['required', 'image', 'mimes:jpeg,png,webp,gif', 'max:'.config('mahapreneur.max_upload_kb')]]);
+        $request->validate(['image' => ['required', 'image', 'mimes:jpeg,png,webp,gif', 'max:'.config('mahapreneur.max_upload_kb')]], [
+            'image.uploaded' => 'Gambar gagal diunggah. Coba foto lain atau perkecil ukurannya.',
+            'image.max' => 'Ukuran gambar maksimal '.(config('mahapreneur.max_upload_kb') / 1024).' MB.',
+        ]);
         $store = $request->user()->store;
         $store->update([$kind => Uploads::image($request->file('image'), 'stores')]);
 

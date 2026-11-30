@@ -97,7 +97,7 @@
             <img v-if="store?.logo" :src="store.logo" alt="Logo toko" class="size-24 rounded-2xl object-cover" />
             <Store v-else class="size-10 text-muted" />
           </div>
-          <label class="btn btn-outline mt-3 w-full cursor-pointer !py-2 text-xs">
+          <label class="btn btn-outline mt-3 w-full !py-2 text-xs" :class="store ? 'cursor-pointer' : 'pointer-events-none opacity-60'">
             <Upload class="size-3.5" /> Unggah logo
             <input type="file" accept="image/*" class="hidden" :disabled="!store" @change="upload('logo', $event)" />
           </label>
@@ -110,10 +110,11 @@
             <img v-if="store?.banner" :src="store.banner" alt="Banner toko" class="h-24 w-full object-cover" />
             <div v-else class="grid h-24 place-items-center"><ImageIcon class="size-8 text-muted" /></div>
           </div>
-          <label class="btn btn-outline mt-3 w-full cursor-pointer !py-2 text-xs">
+          <label class="btn btn-outline mt-3 w-full !py-2 text-xs" :class="store ? 'cursor-pointer' : 'pointer-events-none opacity-60'">
             <Upload class="size-3.5" /> Unggah banner
             <input type="file" accept="image/*" class="hidden" :disabled="!store" @change="upload('banner', $event)" />
           </label>
+          <p v-if="!store" class="mt-2 text-center text-[11px] text-muted">Buat toko dulu untuk mengunggah gambar.</p>
         </section>
       </aside>
     </form>

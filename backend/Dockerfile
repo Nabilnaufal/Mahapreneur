@@ -37,6 +37,11 @@ RUN apt-get update \
         /etc/apache2/conf-available/*.conf \
     && rm -rf /var/lib/apt/lists/*
 
+# Default PHP hanya menerima 2 MB, sehingga foto kamera HP (>2 MB) dibuang
+# sebelum validasi Laravel dan muncul sebagai "The image failed to upload".
+RUN printf 'upload_max_filesize=12M\npost_max_size=64M\nmax_file_uploads=20\n' \
+    > /usr/local/etc/php/conf.d/uploads.ini
+
 WORKDIR /var/www/html
 
 COPY --from=vendor /app/vendor ./vendor

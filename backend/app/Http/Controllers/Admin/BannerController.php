@@ -50,7 +50,10 @@ class BannerController extends Controller
 
     public function uploadImage(Request $request)
     {
-        $request->validate(['image' => ['required', 'image', 'mimes:jpeg,png,webp,gif', 'max:'.config('mahapreneur.max_upload_kb')]]);
+        $request->validate(['image' => ['required', 'image', 'mimes:jpeg,png,webp,gif', 'max:'.config('mahapreneur.max_upload_kb')]], [
+            'image.uploaded' => 'Gambar gagal diunggah. Coba foto lain atau perkecil ukurannya.',
+            'image.max' => 'Ukuran gambar maksimal '.(config('mahapreneur.max_upload_kb') / 1024).' MB.',
+        ]);
 
         return $this->ok(['url' => Uploads::image($request->file('image'), 'banners')], 'Gambar diunggah');
     }
