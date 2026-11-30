@@ -7,11 +7,11 @@
       </p>
     </header>
 
-    <form class="grid gap-5 lg:grid-cols-[1fr_320px]" @submit.prevent="save">
+    <form class="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_320px]" @submit.prevent="save">
       <div class="space-y-5">
         <section class="card p-5">
           <h2 class="text-sm font-bold text-strong">Identitas toko</h2>
-          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label class="label" for="name">Nama toko</label>
               <input id="name" v-model="form.name" class="input" placeholder="Contoh: Dapur Nusantara" required />
@@ -33,7 +33,7 @@
 
         <section class="card p-5">
           <h2 class="text-sm font-bold text-strong">Kontak & lokasi</h2>
-          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label class="label" for="phone">Nomor telepon</label>
               <input id="phone" v-model="form.phone" class="input" placeholder="08xxxxxxxxxx" />
@@ -78,7 +78,7 @@
           </div>
         </section>
 
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-3">
           <button class="btn btn-primary" :disabled="saving">
             <Loader2 v-if="saving" class="size-4 animate-spin" />
             {{ store ? 'Simpan perubahan' : 'Buat toko' }}
