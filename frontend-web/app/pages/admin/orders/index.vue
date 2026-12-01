@@ -73,7 +73,7 @@ const page = ref(1);
 const query = computed(() => ({
   q: keyword.value || undefined,
   status: status.value || undefined,
-  paymentStatus: paymentStatus.value || undefined,
+  payment_status: paymentStatus.value || undefined,
   page: page.value,
   limit: 10,
 }));

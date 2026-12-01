@@ -1,4 +1,4 @@
-import { getRouterParam, proxyRequest } from 'h3';
+import { getRequestURL, getRouterParam, proxyRequest } from 'h3';
 
 /**
  * Proxy API same-origin untuk production.
@@ -8,7 +8,8 @@ import { getRouterParam, proxyRequest } from 'h3';
 export default defineEventHandler((event) => {
   const config = useRuntimeConfig(event);
   const path = getRouterParam(event, 'path') ?? '';
-  const target = `${String(config.apiOrigin).replace(/\/$/, '')}/api/${path}`;
+  // Query string harus ikut: tanpa ini semua filter/pencarian/paginasi hilang.
+  const target = `${String(config.apiOrigin).replace(/\/$/, '')}/api/${path}${getRequestURL(event).search}`;
 
   return proxyRequest(event, target);
 });

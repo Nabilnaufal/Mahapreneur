@@ -158,11 +158,24 @@ const filters = reactive<Filters>({
 
 const page = ref(Number(route.query.page) || 1);
 
-const query = computed(() => ({
-  ...Object.fromEntries(Object.entries(filters).filter(([, value]) => value !== '')),
-  page: page.value,
-  limit: 9,
-}));
+const query = computed(() =>
+  Object.fromEntries(
+    Object.entries({
+      q: filters.q,
+      category: filters.category,
+      store: filters.store,
+      type: filters.type,
+      sort: filters.sort,
+      // Backend membaca snake_case; filter harga/stok dulu terkirim camelCase
+      // sehingga tidak pernah dipakai.
+      min_price: filters.minPrice,
+      max_price: filters.maxPrice,
+      in_stock: filters.inStock,
+      page: page.value,
+      limit: 9,
+    }).filter(([, value]) => value !== '' && value !== undefined),
+  ),
+);
 
 const { data, pending: loading, refresh } = await useAsyncData(
   'catalog',
