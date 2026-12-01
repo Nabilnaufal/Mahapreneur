@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\ProductResource;
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\StoredImage;
 use App\Support\Activity;
 use App\Support\Reference;
 use App\Support\Uploads;
@@ -81,7 +82,9 @@ class ProductController extends Controller
     public function destroy(Request $request, int $id)
     {
         $product = $this->findProduct($request, $id);
+        $images = $product->images()->pluck('url');
         $product->delete();
+        StoredImage::query()->whereIn('path', $images)->delete();
         Activity::log($request->user()->id, 'PRODUCT_DELETED', 'Product', $product->id, "Produk {$product->name} dihapus");
 
         return $this->ok(null, 'Produk dihapus');
@@ -123,7 +126,13 @@ class ProductController extends Controller
     public function deleteImage(Request $request, int $id, int $imageId)
     {
         $product = $this->findProduct($request, $id);
-        $product->images()->whereKey($imageId)->delete();
+        $image = $product->images()->whereKey($imageId)->first();
+
+        if ($image) {
+            StoredImage::query()->where('path', $image->url)->delete();
+            $image->delete();
+        }
+
         $product->load(['images', 'category', 'store']);
 
         return $this->ok(['product' => ProductResource::make($product)], 'Gambar dihapus');

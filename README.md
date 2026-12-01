@@ -83,7 +83,7 @@ Browser
   ├── Nuxt 4 (SSR)  ── httpOnly cookie ──►  Laravel 12 REST API
   │        │                                     │
   │        └── Pinia (auth, cart, wishlist)      ├── Eloquent ORM ──► MySQL
-  │                                              ├── Upload lokal (backend/public/uploads)
+  │                                              ├── gambar di tabel stored_images (MySQL)
   │                                              └── DOKU Sandbox ◄── webhook notifikasi
   │
   └── Halaman publik, customer, seller, dan admin
@@ -109,7 +109,7 @@ Browser
 |   |   `-- seeders/               # Data demo & akun demo
 |   |-- routes/api.php             # Definisi endpoint REST
 |   |-- config/mahapreneur.php     # Konfigurasi khusus aplikasi
-|   `-- public/uploads/            # File upload (tidak di-commit)
+|   `-- public/uploads/            # Sisa upload lama (gambar baru masuk database)
 |-- frontend-web/
 |   |-- app/
 |   |   |-- assets/css/           # Design token & animasi
@@ -334,8 +334,8 @@ Semua response memakai envelope `{ success, message, data }` dengan field camelC
 - Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY` acak, `CORS_ORIGIN`, dan `APP_URL` sesuai domain.
 - Isi kredensial DOKU dan `RESEND_API_KEY`; tanpa kredensial DOKU checkout hanya menawarkan COD.
 - Arahkan `NUXT_PUBLIC_API_BASE` ke URL API publik, lalu build dengan `npm run build`.
-- Folder `backend/public/uploads/` harus persisten (volume) atau diganti object storage.
-- Jalankan `php artisan migrate --force` saat deploy pertama dan setiap ada migrasi baru.
+- Gambar upload disimpan di tabel `stored_images` (MySQL), jadi tidak hilang saat redeploy.
+- Container backend menjalankan `php artisan migrate --force` saat start; migrasi tetap bisa dijalankan manual bila perlu.
 - Gunakan reverse proxy (Nginx/Caddy) dengan HTTPS agar cookie `secure` bekerja, dan arahkan document root ke `backend/public`.
 - Jalankan `php artisan config:cache` dan `php artisan route:cache` setelah konfigurasi final.
 
@@ -369,7 +369,7 @@ php artisan optimize:clear
 
 **Pembayaran tidak berubah status** — cek `backend/storage/logs/laravel.log`, pastikan signature webhook valid, dan `API_URL` bisa diakses oleh DOKU.
 
-**Upload tidak tampil** — pastikan folder `backend/public/uploads` ada dan bisa ditulis, serta `NUXT_PUBLIC_API_ORIGIN` menunjuk ke API yang benar.
+**Upload tidak tampil** — gambar disajikan dari tabel `stored_images`; pastikan migrasi sudah jalan (`stored_images` ada) dan `API_URL` menunjuk ke backend yang benar.
 
 ## Lisensi
 

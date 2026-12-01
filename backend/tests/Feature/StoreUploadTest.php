@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Store;
+use App\Models\StoredImage;
 use App\Models\User;
 use App\Support\AuthToken;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -40,10 +41,17 @@ class StoreUploadTest extends TestCase
             ->post('/api/seller/store/banner', ['image' => $file], ['Accept' => 'application/json']);
 
         @unlink($path);
-        $response->assertOk()->assertJsonPath('data.store.banner', fn (string $url) => str_contains($url, '/uploads/stores/'));
+        $response->assertOk();
 
+        // Gambar disimpan di database, bukan di disk container yang hilang saat redeploy.
         $banner = $store->fresh()->banner;
-        $this->assertNotEmpty($banner);
-        @unlink(public_path($banner));
+        $this->assertStringStartsWith('uploads/stores/', $banner);
+        $this->assertDatabaseHas('stored_images', ['path' => $banner, 'mime' => 'image/png']);
+
+        $this->get('/'.$banner)
+            ->assertOk()
+            ->assertHeader('Content-Type', 'image/png');
+
+        $this->assertSame(1, StoredImage::count());
     }
 }

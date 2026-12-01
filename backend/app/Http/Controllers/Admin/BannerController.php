@@ -6,6 +6,7 @@ use App\Exceptions\ApiException;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\BannerResource;
 use App\Models\Banner;
+use App\Models\StoredImage;
 use App\Support\Activity;
 use App\Support\Uploads;
 use Illuminate\Http\Request;
@@ -43,7 +44,12 @@ class BannerController extends Controller
 
     public function destroy(int $id)
     {
-        Banner::whereKey($id)->delete();
+        $banner = Banner::find($id);
+
+        if ($banner) {
+            StoredImage::query()->where('path', $banner->image)->delete();
+            $banner->delete();
+        }
 
         return $this->ok(null, 'Banner dihapus');
     }

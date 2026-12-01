@@ -64,7 +64,8 @@ Generate `APP_KEY` secara lokal dari folder backend:
 php artisan key:generate --show
 ```
 
-Setelah service online, jalankan migration dari Shell Render:
+Setelah service online, migrasi sudah dijalankan otomatis oleh container. Kalau perlu
+menjalankannya manual, gunakan shell service lalu:
 
 ```bash
 php artisan migrate --force
@@ -145,11 +146,11 @@ Catatan penting di Railway:
 - Jangan mencampur kredensial production dengan `DOKU_BASE_URL` sandbox (atau sebaliknya);
   hasilnya 401 dari DOKU.
 - `CORS_ORIGIN` harus origin frontend, bukan domain backend.
-- Jalankan `php artisan migrate --force` sekali lewat Railway shell/command, dan set
-  Notification URL DOKU ke `https://NAMA-SERVICE.up.railway.app/api/payments/doku/notification`
+- Migrasi jalan otomatis saat container start (`php artisan migrate --force` di CMD).
+- Set Notification URL DOKU ke `https://NAMA-SERVICE.up.railway.app/api/payments/doku/notification`
   pada **tiap channel** di **Settings → Payment Settings → e-Wallet → CONFIGURE**.
 - Setelah mengubah env, redeploy; Laravel membaca env saat proses start.
 
 ## Catatan demo
 
-Service gratis dapat sleep saat tidak ada traffic. Foto yang disimpan di `public/uploads` juga belum memakai object storage persisten, sehingga jangan menganggap file upload aman setelah restart/deploy. Untuk demo DOKU dan pengujian alur, setup ini sudah cukup; untuk produksi, pindahkan foto ke object storage dan gunakan database persisten.
+Service gratis dapat sleep saat tidak ada traffic. Foto upload disimpan di tabel `stored_images` pada MySQL (bukan disk container), jadi tetap ada setelah redeploy/restart selama database-nya persisten. Tabel `stored_images` dibuat otomatis oleh migrasi saat container start.
