@@ -5,18 +5,17 @@
     <!-- Kategori -->
     <section>
       <SectionHeading eyebrow="Kurasi Kategori" title="Belanja sesuai kebutuhanmu" to="/categories" link-label="Semua kategori" />
-      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
+      <div class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar sm:gap-3">
         <NuxtLink
           v-for="category in home?.categories ?? []"
           :key="category.id"
           :to="`/catalog?category=${category.slug}`"
-          class="card flex flex-col items-center gap-2.5 px-3 py-5 text-center transition hover:-translate-y-1"
+          class="group flex w-[76px] shrink-0 flex-col items-center gap-1.5 px-1 py-1 text-center sm:w-[88px]"
         >
-          <span class="grid size-11 place-items-center rounded-2xl bg-surface-muted text-primary dark:text-tertiary">
-            <CategoryIcon :name="category.icon" size="size-5" />
+          <span class="text-primary transition group-hover:scale-110 dark:text-tertiary">
+            <CategoryIcon :name="category.icon" size="size-7" />
           </span>
-          <span class="text-xs font-bold text-strong">{{ category.name }}</span>
-          <span class="text-[10px] text-muted">{{ category.productCount ?? 0 }} produk</span>
+          <span class="text-[11px] font-semibold leading-tight text-strong">{{ category.name }}</span>
         </NuxtLink>
       </div>
     </section>
