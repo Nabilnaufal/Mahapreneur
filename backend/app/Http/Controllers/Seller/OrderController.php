@@ -8,6 +8,7 @@ use App\Http\Resources\OrderResource;
 use App\Models\Order;
 use App\Models\Product;
 use App\Support\Activity;
+use App\Support\Finance;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -163,6 +164,9 @@ class OrderController extends Controller
                 'payment_status' => $codCompleted ? 'PAID' : $order->payment_status,
                 'completed_at' => $data['status'] === 'COMPLETED' ? now() : $order->completed_at,
                 'cancelled_at' => $data['status'] === 'CANCELLED' ? now() : $order->cancelled_at,
+                // Bekukan komisi saat pesanan selesai supaya perubahan persentase
+                // tidak mengubah saldo pesanan yang sudah lewat.
+                'platform_fee' => $data['status'] === 'COMPLETED' ? Finance::feeFor($order->total) : $order->platform_fee,
             ]);
             if ($codCompleted) {
                 $order->payment?->update(['status' => 'PAID', 'paid_at' => now()]);

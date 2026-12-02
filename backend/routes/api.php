@@ -25,6 +25,7 @@ use App\Http\Controllers\Customer\ProfileController as CustomerProfileController
 use App\Http\Controllers\Customer\SupportChatController as CustomerSupportChatController;
 use App\Http\Controllers\Customer\WishlistController;
 use App\Http\Controllers\FeedbackController;
+use App\Http\Controllers\FinanceController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\Public\CategoryController;
@@ -118,6 +119,10 @@ Route::middleware(['auth.api', 'role:SELLER'])->prefix('seller')->group(function
     Route::get('dashboard', [SellerDashboardController::class, 'index'])->middleware('store');
     Route::get('analytics', [SellerAnalyticsController::class, 'index'])->middleware('store');
 
+    Route::get('finance', [FinanceController::class, 'index']);
+    Route::patch('finance/account', [FinanceController::class, 'updateAccount']);
+    Route::post('finance/withdrawals', [FinanceController::class, 'withdraw']);
+
     Route::get('store', [SellerStoreController::class, 'show']);
     Route::post('store', [SellerStoreController::class, 'store']);
     Route::patch('store', [SellerStoreController::class, 'update'])->middleware('store');
@@ -150,6 +155,11 @@ Route::middleware(['auth.api', 'role:SELLER'])->prefix('seller')->group(function
 
 Route::middleware(['auth.api', 'role:SUPERADMIN'])->prefix('admin')->group(function () {
     Route::get('dashboard', [AdminDashboardController::class, 'index']);
+
+    Route::get('finance', [FinanceController::class, 'index']);
+    Route::patch('finance/account', [FinanceController::class, 'updateAccount']);
+    Route::post('finance/withdrawals', [FinanceController::class, 'withdraw']);
+    Route::patch('finance/settings', [FinanceController::class, 'updateSettings']);
 
     Route::get('users', [AdminUserController::class, 'index']);
     Route::get('users/{id}', [AdminUserController::class, 'show']);

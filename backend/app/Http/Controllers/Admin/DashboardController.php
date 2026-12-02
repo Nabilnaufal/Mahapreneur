@@ -9,6 +9,7 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\Store;
 use App\Models\User;
+use App\Support\Finance;
 
 class DashboardController extends Controller
 {
@@ -47,6 +48,7 @@ class DashboardController extends Controller
                 'paidOrders' => Order::where('payment_status', 'PAID')->count(),
                 'pendingPayment' => Order::where('status', 'WAITING_PAYMENT')->count(),
                 'revenue' => (int) Order::where('payment_status', 'PAID')->sum('total'),
+                'totalCommission' => Finance::platformBalance(),
             ],
             'chart' => $chart,
             'categoryBreakdown' => $categories->map(fn (Category $category) => [

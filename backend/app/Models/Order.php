@@ -17,6 +17,7 @@ class Order extends Model
         'payment_method',
         'subtotal',
         'total',
+        'platform_fee',
         'recipient_name',
         'recipient_phone',
         'address',
@@ -31,6 +32,7 @@ class Order extends Model
     protected $casts = [
         'subtotal' => 'integer',
         'total' => 'integer',
+        'platform_fee' => 'integer',
         'confirmed_at' => 'datetime',
         'completed_at' => 'datetime',
         'cancelled_at' => 'datetime',

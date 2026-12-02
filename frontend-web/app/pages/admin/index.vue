@@ -11,7 +11,8 @@
       <DashboardStat label="Total produk" :value="stats.totalProducts ?? 0" :icon="Boxes" />
       <DashboardStat label="Total pesanan" :value="stats.totalOrders ?? 0" :icon="ShoppingBag" :hint="`${stats.pendingPayment ?? 0} menunggu pembayaran`" />
       <DashboardStat label="Pesanan lunas" :value="stats.paidOrders ?? 0" :icon="CheckCircle2" />
-      <DashboardStat label="Total transaksi" :value="formatRupiah(stats.revenue ?? 0)" :icon="Wallet" tone="bg-tertiary text-neutral" />
+      <DashboardStat label="Total transaksi" :value="formatRupiah(stats.revenue ?? 0)" :icon="Wallet" />
+      <DashboardStat label="Total komisi Mahapreneur" :value="formatRupiah(stats.totalCommission ?? 0)" :icon="Percent" tone="bg-tertiary text-neutral" />
     </div>
 
     <div class="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
@@ -88,7 +89,7 @@
 </template>
 
 <script setup lang="ts">
-import { Boxes, CheckCircle2, ExternalLink, ShoppingBag, Store, Users, Wallet } from 'lucide-vue-next';
+import { Boxes, CheckCircle2, ExternalLink, Percent, ShoppingBag, Store, Users, Wallet } from 'lucide-vue-next';
 import type { Order, Store as StoreType } from '~/types';
 
 definePageMeta({ layout: 'dashboard', requiresAuth: true, roles: ['SUPERADMIN'] });
@@ -98,7 +99,7 @@ const api = useApi();
 interface AdminDashboard {
   stats: {
     totalUsers: number; totalSellers: number; totalCustomers: number; totalStores: number;
-    totalProducts: number; totalOrders: number; paidOrders: number; pendingPayment: number; revenue: number;
+    totalProducts: number; totalOrders: number; paidOrders: number; pendingPayment: number; revenue: number; totalCommission: number;
   };
   chart: { date: string; label: string; orders: number; revenue: number }[];
   categoryBreakdown: { name: string; products: number }[];

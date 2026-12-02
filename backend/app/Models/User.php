@@ -18,6 +18,9 @@ class User extends Authenticatable
         'email_verified_at',
         'avatar',
         'phone',
+        'bank_name',
+        'bank_account_number',
+        'bank_account_holder',
     ];
 
     use SerializesCamelCase;

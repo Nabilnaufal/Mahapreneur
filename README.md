@@ -47,6 +47,8 @@ Pembayaran online memakai **DOKU Sandbox** (QRIS, Virtual Account, dan e-wallet)
 - Keranjang per toko, checkout multi-seller, dan pemisahan pesanan otomatis per penjual.
 - Wishlist, alamat pengiriman, profil, dan riwayat pesanan untuk customer.
 - Dashboard seller: statistik toko, grafik pendapatan 7 hari, kelola produk, dan update status pesanan.
+- Menu keuangan: saldo dari pesanan selesai, tarik dana ke rekening tujuan, dan riwayat penarikan.
+- Biaya platform (komisi Mahapreneur) diatur admin; potongannya masuk saldo admin, sisanya saldo seller.
 - Dashboard superadmin: pengguna, kategori, toko, produk, pesanan, pembayaran, banner, dan log aktivitas.
 - Notifikasi in-app untuk perubahan status pesanan dan pembayaran.
 - Autentikasi token terenkripsi di cookie `httpOnly`, verifikasi email, dan reset password.
@@ -246,6 +248,7 @@ Password ketiga akun: `password`. Semua akun dibuat oleh `php artisan migrate --
 | `DOKU_CLIENT_ID` / `DOKU_SECRET_KEY` | Kredensial DOKU; kosong berarti hanya COD yang ditawarkan |
 | `DOKU_METHODS` | Metode online yang ditawarkan, default `DANA,SHOPEEPAY` (channel harus aktif di akun DOKU) |
 | `MAX_UPLOAD_MB` | Batas ukuran file upload |
+| `PLATFORM_FEE_PERCENT` | Biaya platform awal, default `5` (%); bisa diubah admin di menu Keuangan |
 | `AUTH_TTL_DAYS` / `EMAIL_VERIFICATION_TTL_HOURS` / `PASSWORD_RESET_TTL_MINUTES` | Masa berlaku token |
 | `PAYMENT_TTL_MINUTES` | Masa berlaku instruksi pembayaran |
 

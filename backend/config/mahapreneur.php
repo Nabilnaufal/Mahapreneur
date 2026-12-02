@@ -14,6 +14,8 @@ return [
     'auth_ttl_days' => (int) env('AUTH_TTL_DAYS', 7),
 
     'email_verification_ttl_hours' => (int) env('EMAIL_VERIFICATION_TTL_HOURS', 24),
+    // Persentase biaya platform awal; admin bisa mengubahnya dari menu Keuangan.
+    'platform_fee_percent' => (float) env('PLATFORM_FEE_PERCENT', 5),
     'password_reset_ttl_minutes' => (int) env('PASSWORD_RESET_TTL_MINUTES', 60),
     'mail_enabled' => env('MAIL_MAILER', 'resend') === 'resend'
         && filled(env('RESEND_API_KEY')),
