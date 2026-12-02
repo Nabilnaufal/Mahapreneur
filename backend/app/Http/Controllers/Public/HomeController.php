@@ -44,7 +44,7 @@ class HomeController extends Controller
                 $products = (clone $productQuery)
                     ->where('category_id', $category->id)
                     ->latest('created_at')
-                    ->take(4)
+                    ->take(6)
                     ->get();
 
                 return [

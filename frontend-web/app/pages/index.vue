@@ -23,8 +23,8 @@
     <!-- Produk terbaru -->
     <section v-if="home?.latest.length">
       <SectionHeading eyebrow="Baru masuk" title="Produk terbaru dari mahasiswa" to="/catalog?sort=newest" />
-      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <ProductCard v-for="product in home.latest.slice(0, 4)" :key="product.id" :product="product" />
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+        <ProductCard v-for="product in home.latest.slice(0, 6)" :key="product.id" :product="product" />
       </div>
     </section>
 
@@ -62,8 +62,8 @@
     <!-- Terlaris -->
     <section v-if="home?.bestsellers.length">
       <SectionHeading eyebrow="Paling dicari" title="Produk terlaris minggu ini" subtitle="Berdasarkan jumlah pembelian nyata di Mahapreneur." to="/catalog?sort=popular" />
-      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <ProductCard v-for="product in home.bestsellers.slice(0, 4)" :key="product.id" :product="product" />
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+        <ProductCard v-for="product in home.bestsellers.slice(0, 6)" :key="product.id" :product="product" />
       </div>
     </section>
 
@@ -75,8 +75,8 @@
         subtitle="Bantu sesama mahasiswa mendapat pembeli pertamanya."
         to="/catalog"
       />
-      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <ProductCard v-for="product in home.recommended.slice(0, 4)" :key="product.id" :product="product" />
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
+        <ProductCard v-for="product in home.recommended.slice(0, 6)" :key="product.id" :product="product" />
       </div>
     </section>
 
@@ -87,7 +87,7 @@
         :title="`Pilihan ${section.category.name.toLowerCase()} terbaru`"
         :to="`/catalog?category=${section.category.slug}`"
       />
-      <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
         <ProductCard v-for="product in section.products" :key="product.id" :product="product" />
       </div>
     </section>

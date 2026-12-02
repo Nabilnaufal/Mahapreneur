@@ -172,7 +172,7 @@ const query = computed(() =>
       max_price: filters.maxPrice,
       in_stock: filters.inStock,
       page: page.value,
-      limit: 9,
+      limit: 20,
     }).filter(([, value]) => value !== '' && value !== undefined),
   ),
 );
@@ -188,7 +188,7 @@ const { data: categoryData } = await useAsyncData('catalog-categories', () =>
 );
 
 const products = computed(() => data.value?.products ?? []);
-const meta = computed(() => data.value?.meta ?? { total: 0, page: 1, limit: 9, totalPages: 1 });
+const meta = computed(() => data.value?.meta ?? { total: 0, page: 1, limit: 20, totalPages: 1 });
 const categories = computed(() => categoryData.value?.categories ?? []);
 const activeCategory = computed(() => categories.value.find((category) => category.slug === filters.category));
 
