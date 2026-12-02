@@ -34,14 +34,22 @@ class DashboardController extends Controller
 
         $topProducts = Product::where('store_id', $storeId)->withCard()->orderByDesc('sold')->take(5)->get();
 
+        // Kotor = semua pesanan lunas; bersih = setelah komisi platform.
+        // Komisi baru tercatat saat pesanan selesai, jadi keduanya sama sampai
+        // pesanan benar-benar selesai.
+        $totals = Order::where('store_id', $storeId)
+            ->where('payment_status', 'PAID')
+            ->selectRaw('COALESCE(SUM(total), 0) AS gross, COALESCE(SUM(total - platform_fee), 0) AS net')
+            ->first();
+
         return $this->ok([
             'stats' => [
                 'productCount' => Product::where('store_id', $storeId)->count(),
                 'totalOrders' => $orders->count(),
-                'waitingPayment' => $orders->where('status', 'WAITING_PAYMENT')->count(),
                 'needProcessing' => $orders->whereIn('status', ['CONFIRMED', 'PROCESSING', 'READY'])->count(),
                 'completed' => $orders->where('status', 'COMPLETED')->count(),
-                'revenue' => (int) Order::where('store_id', $storeId)->where('payment_status', 'PAID')->sum('total'),
+                'revenue' => (int) $totals->gross,
+                'netRevenue' => (int) $totals->net,
             ],
             'chart' => $chart,
             'recentOrders' => $orders->take(5)->values(),

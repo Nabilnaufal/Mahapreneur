@@ -51,10 +51,10 @@
       <div class="grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
         <DashboardStat label="Total produk" :value="stats.productCount ?? 0" :icon="Boxes" />
         <DashboardStat label="Pesanan masuk" :value="stats.totalOrders ?? 0" :icon="ShoppingBag" />
-        <DashboardStat label="Menunggu bayar" :value="stats.waitingPayment ?? 0" :icon="Clock" />
         <DashboardStat label="Perlu diproses" :value="stats.needProcessing ?? 0" :icon="PackageCheck" />
         <DashboardStat label="Selesai" :value="stats.completed ?? 0" :icon="CheckCircle2" />
-        <DashboardStat label="Pendapatan" :value="formatRupiah(stats.revenue ?? 0)" :icon="Wallet" tone="bg-tertiary text-neutral" />
+        <DashboardStat label="Pendapatan kotor" :value="formatRupiah(stats.revenue ?? 0)" :icon="Wallet" hint="Semua pesanan lunas" />
+        <DashboardStat label="Pendapatan bersih" :value="formatRupiah(stats.netRevenue ?? 0)" :icon="Wallet" hint="Setelah biaya platform" tone="bg-tertiary text-neutral" />
       </div>
 
       <div class="grid gap-5 lg:grid-cols-[1.4fr_1fr]">
@@ -109,7 +109,7 @@
 
 <script setup lang="ts">
 import {
-  Boxes, CheckCircle2, ChevronRight, ClipboardList, Clock, ExternalLink, Loader2, PackageCheck, Plus, RefreshCw, ShoppingBag, Store, Wallet,
+  Boxes, CheckCircle2, ChevronRight, ClipboardList, ExternalLink, Loader2, PackageCheck, Plus, RefreshCw, ShoppingBag, Store, Wallet,
 } from 'lucide-vue-next';
 import type { Order, Product } from '~/types';
 
@@ -119,7 +119,7 @@ const api = useApi();
 const auth = useAuthStore();
 
 interface DashboardData {
-  stats: { productCount: number; totalOrders: number; waitingPayment: number; needProcessing: number; completed: number; revenue: number };
+  stats: { productCount: number; totalOrders: number; needProcessing: number; completed: number; revenue: number; netRevenue: number };
   chart: { date: string; label: string; revenue: number }[];
   recentOrders: Order[];
   topProducts: Product[];

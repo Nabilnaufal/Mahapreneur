@@ -137,6 +137,40 @@ class FinanceTest extends TestCase
             ->assertJsonPath('data.available', 40_000);
     }
 
+    public function test_seller_dashboard_shows_gross_and_net_revenue(): void
+    {
+        $seller = $this->user('SELLER', 'seller@example.test');
+        $store = Store::create([
+            'user_id' => $seller->id,
+            'name' => 'Toko Uji',
+            'slug' => 'toko-uji',
+            'status' => 'ACTIVE',
+        ]);
+        $this->completedOrder($store, 100_000, 10_000);
+
+        // Pesanan lunas yang belum selesai: masuk pendapatan kotor, belum ada komisi.
+        $customer = $this->user('CUSTOMER', 'customer-2@example.test');
+        Order::create([
+            'order_number' => 'MP-456',
+            'customer_id' => $customer->id,
+            'store_id' => $store->id,
+            'status' => 'PROCESSING',
+            'payment_status' => 'PAID',
+            'payment_method' => 'COD',
+            'subtotal' => 50_000,
+            'total' => 50_000,
+            'recipient_name' => 'Alya',
+            'recipient_phone' => '081234567890',
+            'address' => 'Kos Melati',
+        ]);
+
+        $this->withToken(AuthToken::issue($seller))
+            ->getJson('/api/seller/dashboard')
+            ->assertOk()
+            ->assertJsonPath('data.stats.revenue', 150_000)
+            ->assertJsonPath('data.stats.netRevenue', 140_000);
+    }
+
     public function test_completing_an_order_freezes_the_platform_fee(): void
     {
         $admin = $this->user('SUPERADMIN', 'admin@example.test');
