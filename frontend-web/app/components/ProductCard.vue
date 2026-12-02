@@ -60,7 +60,7 @@
         >
           <Check v-if="added" class="size-4" />
           <ShoppingBag v-else class="size-4" />
-          <span class="hidden xl:inline">{{ added ? 'Masuk!' : 'Keranjang' }}</span>
+          <span class="hidden min-[1750px]:inline">{{ added ? 'Masuk!' : 'Keranjang' }}</span>
         </button>
       </div>
     </div>

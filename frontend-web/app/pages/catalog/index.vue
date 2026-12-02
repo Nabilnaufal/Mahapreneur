@@ -74,11 +74,11 @@
       </aside>
 
       <div>
-        <div v-if="loading" class="grid grid-cols-2 gap-4 lg:grid-cols-3">
+        <div v-if="loading" class="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
           <div v-for="n in 6" :key="n" class="card h-72 animate-pulse" />
         </div>
 
-        <div v-else-if="products.length" class="grid grid-cols-2 gap-4 lg:grid-cols-3">
+        <div v-else-if="products.length" class="grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
           <ProductCard v-for="product in products" :key="product.id" :product="product" />
         </div>
 
